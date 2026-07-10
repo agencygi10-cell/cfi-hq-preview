@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>CloseFlow Ink HQ — las 9 salas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ground:#08080a; --panel:#0d0e12; --panel2:#101116; --side:#0a0b0e;
+    --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.14);
+    --ink:#ededf0; --ink2:rgba(237,237,240,.72); --muted:rgba(237,237,240,.5); --faint:rgba(237,237,240,.33);
+    --indigo:#6c74e8; --indigo2:#8b7cff;
+    --emerald:#3ecf8e; --amber:#e8b54a; --rose:#f0687a; --grey:#7a7d88;
+    --voice:'Space Grotesk',system-ui,sans-serif; --work:'Inter',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--ground);color:var(--ink);font-family:var(--work);-webkit-font-smoothing:antialiased;line-height:1.5}
+  .mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+  .app{display:grid;grid-template-columns:238px 1fr;min-height:100vh}
+  a{color:inherit;text-decoration:none}
+
+  /* sidebar */
+  .side{background:var(--side);border-right:1px solid var(--line);padding:22px 14px;position:sticky;top:0;height:100vh;overflow-y:auto}
+  .side .brand{display:flex;align-items:center;gap:9px;font-family:var(--voice);font-weight:600;font-size:14px;padding:0 8px 20px;letter-spacing:-.01em}
+  .side .brand .dot{width:8px;height:8px;border-radius:50%;background:var(--indigo);box-shadow:0 0 10px var(--indigo)}
+  .side .brand span{color:var(--muted);font-weight:500}
+  .navgrp{font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--faint);padding:14px 10px 8px}
+  .nav{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;font-size:13px;color:var(--ink2);cursor:pointer;transition:.12s;margin-bottom:1px}
+  .nav:hover{background:rgba(255,255,255,.04);color:var(--ink)}
+  .nav.on{background:rgba(108,116,232,.14);color:#fff}
+  .nav .ic{width:15px;height:15px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:1.7}
+  .nav .st{margin-left:auto;width:6px;height:6px;border-radius:50%}
+  .st.live{background:var(--emerald)} .st.part{background:var(--amber)} .st.lock{background:var(--grey)}
+
+  /* main */
+  main{padding:26px 34px 70px;max-width:1080px}
+  .rm{display:none} .rm.on{display:block}
+  .q{font-size:11px;letter-spacing:.05em;color:var(--faint);margin-bottom:6px}
+  .voice{font-family:var(--voice);font-weight:400;font-size:24px;line-height:1.4;letter-spacing:-.01em;max-width:64ch}
+  .voice b{font-weight:600}
+  .src{font-family:var(--mono);font-size:10px;color:var(--faint);margin-top:10px}
+  .em{color:var(--emerald)} .am{color:var(--amber)} .ro{color:var(--rose)}
+  h2.s{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin:34px 0 14px}
+  .pill{font-size:10px;font-weight:500;padding:3px 9px;border-radius:999px;display:inline-block}
+  .pill.warn{background:rgba(232,181,74,.13);color:var(--amber)} .pill.off{background:rgba(237,237,240,.06);color:var(--muted)} .pill.live{background:rgba(62,207,142,.13);color:var(--emerald)}
+
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+  .card{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:16px 17px}
+  .k{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .big{font-family:var(--voice);font-weight:600;font-size:26px;letter-spacing:-.02em;margin-top:8px}
+  .big small{font-size:12px;color:var(--muted);font-weight:500;font-family:var(--mono)}
+  .cc{font-size:11.5px;color:var(--ink2);margin-top:7px}
+
+  .uc{border:1px dashed var(--line2);border-radius:12px;background:rgba(255,255,255,.012);padding:16px 17px}
+  .uc .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:9px}
+  .uc .nm{font-size:12.5px;font-weight:600;color:var(--ink2)} .uc .why{font-size:11px;color:var(--muted);line-height:1.5}
+  .uc .step{font-size:11px;color:var(--indigo2);font-weight:600;margin-top:9px}
+  .prog{height:4px;border-radius:3px;background:rgba(255,255,255,.07);overflow:hidden;margin-top:9px}.prog i{display:block;height:100%;background:var(--indigo)}
+
+  table{width:100%;border-collapse:collapse;font-size:11.5px}
+  th{text-align:left;font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);font-weight:600;padding:9px 10px;border-bottom:1px solid var(--line)}
+  td{padding:10px 10px;border-bottom:1px solid var(--line);color:var(--ink2)}
+  tr:hover td{background:var(--panel)}
+  .b{color:var(--ink);font-weight:500}
+  .chip{font-size:9.5px;padding:2px 7px;border-radius:4px;font-weight:600}
+  .c-ok{background:rgba(62,207,142,.14);color:var(--emerald)} .c-wr{background:rgba(232,181,74,.14);color:var(--amber)} .c-ro{background:rgba(240,104,122,.14);color:var(--rose)} .c-mut{background:rgba(237,237,240,.07);color:var(--muted)}
+  .filters{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}
+  .filt{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 11px}
+  .filt.on{border-color:var(--indigo);color:var(--indigo2);background:rgba(108,116,232,.08)}
+
+  .row{display:grid;grid-template-columns:2px 1fr auto;gap:12px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
+  .row:last-child{border-bottom:none}
+  .sev{width:2px;height:30px;border-radius:2px}.sev.hi{background:var(--rose)}.sev.mid{background:var(--amber)}.sev.lo{background:var(--indigo)}
+  .rw .nm{font-size:13px;font-weight:500}.rw .cx{font-size:11px;color:var(--muted);margin-top:2px}
+  .act{font-size:11px;font-weight:600;color:var(--indigo2);border:1px solid rgba(108,116,232,.3);border-radius:6px;padding:5px 10px;white-space:nowrap}
+  .panel{border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden}
+  .p-h{display:flex;justify-content:space-between;align-items:baseline;padding:13px 16px;border-bottom:1px solid var(--line)}
+  .p-h .pt{font-family:var(--voice);font-size:13px;font-weight:600}.p-h .ps{font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+
+  .lockbig{border:1px dashed var(--line2);border-radius:14px;padding:34px;text-align:center;background:rgba(255,255,255,.012)}
+  .lockbig .ic{font-size:22px;margin-bottom:12px;color:var(--muted)}
+  .lockbig .t{font-family:var(--voice);font-size:19px;font-weight:500;margin-bottom:8px}
+  .lockbig .d{font-size:12.5px;color:var(--muted);max-width:52ch;margin:0 auto 4px}
+
+  .health{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .hx{background:var(--panel);padding:13px 15px}.hx .hn{font-size:12px;font-weight:600;display:flex;align-items:center;gap:7px}.hx .hs{font-size:10.5px;color:var(--muted);margin-top:6px}
+  .sd{width:7px;height:7px;border-radius:50%}.sd.ok{background:var(--emerald)}.sd.wr{background:var(--amber)}.sd.of{background:var(--grey)}
+  .foot{margin-top:24px;font-size:10.5px;color:var(--faint);font-family:var(--mono)}
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- SIDEBAR -->
+  <aside class="side">
+    <div class="brand"><span class="dot"></span>CloseFlow Ink&nbsp;<span>HQ</span></div>
+    <div class="navgrp">Diario</div>
+    <div class="nav on" data-r="exec"><svg class="ic" viewBox="0 0 24 24"><path d="M3 13h4v8H3zM10 3h4v18h-4zM17 9h4v12h-4z"/></svg>Executive<span class="st live"></span></div>
+    <div class="nav" data-r="mission"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Mission Control<span class="st live"></span></div>
+    <div class="nav" data-r="support"><svg class="ic" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2z"/></svg>Support<span class="st part"></span></div>
+    <div class="navgrp">Semanal</div>
+    <div class="nav" data-r="customers"><svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20v-1a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v1M17 5a3 3 0 0 1 0 6"/></svg>Customers<span class="st live"></span></div>
+    <div class="nav" data-r="growth"><svg class="ic" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 3h6v6"/></svg>Growth &amp; Retention<span class="st part"></span></div>
+    <div class="nav" data-r="usage"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Product Usage<span class="st lock"></span></div>
+    <div class="navgrp">Mensual</div>
+    <div class="nav" data-r="revenue"><svg class="ic" viewBox="0 0 24 24"><path d="M12 2v20M17 6a4 4 0 0 0-4-2h-1a3.5 3.5 0 0 0 0 7h2a3.5 3.5 0 0 1 0 7h-1a4 4 0 0 1-4-2"/></svg>Revenue &amp; Profit<span class="st lock"></span></div>
+    <div class="navgrp">Sistema</div>
+    <div class="nav" data-r="platform"><svg class="ic" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Platform Health<span class="st part"></span></div>
+    <div class="nav" data-r="gov"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l9 4v6c0 5-4 7-9 8-5-1-9-3-9-8V7z"/><path d="M9 12l2 2 4-4"/></svg>System &amp; Governance<span class="st live"></span></div>
+  </aside>
+
+  <main>
+    <!-- ══ EXECUTIVE ══ -->
+    <section class="rm on" id="exec">
+      <div class="q">¿Cómo va CloseFlow Ink?</div>
+      <div class="voice">CloseFlow Ink tiene <b>14 cuentas</b>, <b class="em">+11 este mes</b>. Pero el motor de negocio aún no arranca: el <b class="am">cobro está apagado</b> y <b class="am">no hay instrumentación de uso</b>. <b class="ro">1 activada · 3 nunca arrancaron · 2 en riesgo.</b> Lo más importante esta semana: prender el cobro e instrumentar la activación.</div>
+      <div class="src">Resumen por reglas (sin IA todavía) · cada dato de agencies, studios, attention_signals</div>
+      <h2 class="s">★ La única métrica que importa hoy</h2>
+      <div class="card" style="display:flex;align-items:center;gap:24px"><div><div class="k" style="color:var(--indigo2)">Cuentas activadas</div><div class="big" style="font-size:40px">1 <small>/ 14 · 7%</small></div></div><div class="cc" style="max-width:40ch">Activada = completó su primer flujo con valor real. Todo lo demás sirve a este número.</div></div>
+      <h2 class="s">Real hoy</h2>
+      <div class="grid4">
+        <div class="card"><div class="k">Cuentas</div><div class="big">14 <small>+11/mes</small></div><div class="cc em">Buen flujo.</div></div>
+        <div class="card"><div class="k">Activación</div><div class="big">7% <small>1/14</small></div><div class="cc ro">Cuello en el arranque.</div></div>
+        <div class="card"><div class="k">En riesgo</div><div class="big">2</div><div class="cc am">1 vencida · 1 sin entrar.</div></div>
+        <div class="card"><div class="k">Integraciones</div><div class="big">6</div><div class="cc">conectadas.</div></div>
+      </div>
+      <h2 class="s">Se enciende cuando… — sin números falsos</h2>
+      <div class="grid3">
+        <div class="uc"><div class="top"><div class="nm">Ingresos · MRR · Churn</div><span class="pill warn">cobro apagado</span></div><div class="why">Sin cobrar, no hay ingresos que medir.</div><div class="step">→ Prender el cobro</div></div>
+        <div class="uc"><div class="top"><div class="nm">Uso · Adopción</div><span class="pill off">recolectando</span></div><div class="why">Aún no hay eventos de uso.</div><div class="prog"><i style="width:8%"></i></div><div class="step mono" style="color:var(--muted)">0 de ~12 eventos</div></div>
+        <div class="uc"><div class="top"><div class="nm">Caja · Runway</div><span class="pill off">falta 1 dato</span></div><div class="why">Sin fuente automática.</div><div class="step">→ Cargar tu saldo</div></div>
+      </div>
+      <div class="foot">Sala Executive · el resumen de atención lee de la misma fuente que Mission Control</div>
+    </section>
+
+    <!-- ══ MISSION CONTROL ══ -->
+    <section class="rm" id="mission">
+      <div class="q">¿Qué requiere mi atención hoy?</div>
+      <div class="voice"><b>2 cosas te necesitan</b> — $149/mo en juego — y hay <b>3 oportunidades</b> de activar cuentas frías. Empezá por el pago vencido de Grand Line.</div>
+      <div class="src">Cola rankeada · los ítems se cierran cuando la realidad cambia, no con un clic</div>
+      <div class="grid2" style="margin-top:26px">
+        <div class="panel">
+          <div class="p-h"><div class="pt">Atención · reactivo</div><div class="ps">2 · $149/mo</div></div>
+          <div class="row"><div class="sev hi"></div><div class="rw"><div class="nm">Grand Line · pago vencido</div><div class="cx">Se cierra cuando: se cobra el pago · vence en 2d</div></div><a class="act">Recuperar</a></div>
+          <div class="row"><div class="sev lo"></div><div class="rw"><div class="nm">Meta App Review pendiente</div><div class="cx">Se cierra cuando: Meta aprueba · bloquea IG nativo</div></div><a class="act">Ver</a></div>
+        </div>
+        <div class="panel">
+          <div class="p-h"><div class="pt">Éxito · proactivo</div><div class="ps">3 cuentas</div></div>
+          <div class="row"><div class="sev mid"></div><div class="rw"><div class="nm">JorgeINK · nunca entró (7d)</div><div class="cx">Oportunidad: un mensaje puede activarla</div></div><a class="act">Contactar</a></div>
+          <div class="row"><div class="sev mid"></div><div class="rw"><div class="nm">3 cuentas sin activar</div><div class="cx">Oportunidad: campaña de arranque</div></div><a class="act">Campaña</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ SUPPORT ══ -->
+    <section class="rm" id="support">
+      <div class="q">¿Con qué necesitan ayuda los clientes?</div>
+      <div class="voice"><b>2 conversaciones abiertas</b>, una lleva 6h sin respuesta. Todavía manejable a mano — sin necesidad de un Zendesk.</div>
+      <div class="src">Modelo support_conversations (MVP) · métricas de SLA/CSAT esperan a tener volumen</div>
+      <div class="filters"><span class="filt on">Todas</span><span class="filt">Nuevas</span><span class="filt">En progreso</span><span class="filt">Esperando cliente</span><span class="filt">Resueltas</span></div>
+      <div class="panel">
+        <div class="p-h"><div class="pt">Bandeja</div><div class="ps">2 abiertas · resp. prom 2h</div></div>
+        <table>
+          <tr><th>Asunto</th><th>Cuenta</th><th>Categoría</th><th>Estado</th><th>Antigüedad</th></tr>
+          <tr><td class="b">No llegan los SMS de recordatorio</td><td>Pedro Cortez</td><td><span class="chip c-ro">bug</span></td><td>Nueva</td><td class="mono am">6h</td></tr>
+          <tr><td class="b">¿Pueden agregar Klarna?</td><td>Dani Rincón</td><td><span class="chip c-mut">pedido</span></td><td>En progreso</td><td class="mono">1d</td></tr>
+        </table>
+      </div>
+      <div class="foot">Cada conversación aparece dentro del Customer 360 · bugs y pedidos se enlazan como registros</div>
+    </section>
+
+    <!-- ══ CUSTOMERS ══ -->
+    <section class="rm" id="customers">
+      <div class="q">¿Cuál es el estado de cada cuenta cliente?</div>
+      <div class="voice"><b>14 cuentas.</b> 1 activada, 8 en exploración, 3 nunca arrancaron, 2 en riesgo. Ninguna paga aún.</div>
+      <div class="src">Una fila por Account (agencies) · "cliente" = artista/estudio que paga y usa CloseFlow Ink, nunca su cliente de tatuaje</div>
+      <div class="filters"><span class="filt on">Todas 14</span><span class="filt">Artista</span><span class="filt">Estudio</span><span class="filt">Sin activar</span><span class="filt">En riesgo</span><span class="filt">Sin login 7d+</span><span class="filt">Problema integración</span></div>
+      <div class="panel">
+        <table>
+          <tr><th>Cuenta</th><th>Tipo</th><th>Plan</th><th>Suscripción</th><th>MRR</th><th>Edad</th><th>Activación</th><th>Últ. activo</th><th>Riesgo</th></tr>
+          <tr><td class="b">Grand Line Studio</td><td>Estudio</td><td>Studio</td><td><span class="chip c-ro">past due</span></td><td class="mono">$249*</td><td class="mono">21d</td><td><span class="chip c-ok">activada</span></td><td class="mono">2d</td><td><span class="chip c-ro">pago</span></td></tr>
+          <tr><td class="b">JorgeINK</td><td>Artista</td><td>Growth</td><td><span class="chip c-mut">beta</span></td><td class="mono">$180*</td><td class="mono">7d</td><td><span class="chip c-ro">nunca</span></td><td class="mono ro">7d</td><td><span class="chip c-wr">frío</span></td></tr>
+          <tr><td class="b">Pedro Cortez</td><td>Estudio</td><td>Studio</td><td><span class="chip c-mut">beta</span></td><td class="mono">$249*</td><td class="mono">34d</td><td><span class="chip c-ok">activada</span></td><td class="mono">4h</td><td>—</td></tr>
+          <tr><td class="b">Dani Rincón</td><td>Artista</td><td>Growth</td><td><span class="chip c-mut">beta</span></td><td class="mono">$180*</td><td class="mono">12d</td><td><span class="chip c-wr">explorando</span></td><td class="mono">1d</td><td>—</td></tr>
+          <tr><td class="b">Tablet Tester</td><td>Artista</td><td>Artist</td><td><span class="chip c-mut">beta</span></td><td class="mono">$99*</td><td class="mono">3d</td><td><span class="chip c-ro">nunca</span></td><td class="mono ro">3d</td><td><span class="chip c-wr">frío</span></td></tr>
+          <tr><td class="b" style="color:var(--muted)">+ 9 cuentas más…</td><td colspan="8" style="color:var(--faint)">explorando / nuevas</td></tr>
+        </table>
+      </div>
+      <div class="foot">* MRR contratado (intención) — el cobro está apagado, nada se cobra aún · click en una cuenta → Customer 360</div>
+    </section>
+
+    <!-- ══ GROWTH & RETENTION ══ -->
+    <section class="rm" id="growth">
+      <div class="q">¿Estamos adquiriendo y reteniendo las cuentas correctas?</div>
+      <div class="voice">Adquisición <b class="em">sana</b> (+11 este mes). Activación <b class="ro">débil</b> (7%). Retención y churn: <b>todavía no se pueden medir.</b></div>
+      <div class="src">Adquisición + activación = datos reales · retención/churn/cohortes esperan clientes que pagan + tiempo</div>
+      <h2 class="s">Adquisición · real</h2>
+      <div class="card"><div class="k">Signups — 12 semanas</div>
+        <svg viewBox="0 0 600 70" width="100%" height="70" style="margin-top:10px"><polyline points="0,66 55,65 110,64 165,62 220,60 275,56 330,50 385,42 440,32 495,22 550,14 600,10" fill="none" stroke="#6c74e8" stroke-width="1.6"/><circle cx="600" cy="10" r="3" fill="#8b7cff"/></svg>
+        <div class="cc">14 cuentas acumuladas · atribución: <span class="am">0 de 14 con fuente conocida — recolectando</span></div>
+      </div>
+      <h2 class="s">Activación · real</h2>
+      <div class="card"><div class="k">Embudo signup → valor</div>
+        <div style="margin-top:12px;display:flex;flex-direction:column;gap:6px">
+          <div style="display:flex;align-items:center;gap:12px"><div style="height:22px;width:100%;background:rgba(108,116,232,.5);border-radius:4px"></div><span class="mono" style="font-size:11px;width:70px">14 signup</span></div>
+          <div style="display:flex;align-items:center;gap:12px"><div style="height:22px;width:43%;background:rgba(108,116,232,.35);border-radius:4px"></div><span class="mono" style="font-size:11px;width:70px">6 config.</span></div>
+          <div style="display:flex;align-items:center;gap:12px"><div style="height:22px;width:8%;background:var(--indigo2);border-radius:4px"></div><span class="mono" style="font-size:11px;width:70px">1 activado</span></div>
+        </div>
+        <div class="cc" style="margin-top:10px">Definición de activación versionada · mediana de tiempo a activar: <span class="muted">n muy bajo — sin dato confiable</span></div>
+      </div>
+      <h2 class="s">Engagement · Retención · Churn · Cohortes</h2>
+      <div class="grid3">
+        <div class="uc"><div class="top"><div class="nm">Engagement (DAU/WAU)</div><span class="pill off">recolectando</span></div><div class="why">Necesita eventos de uso — hoy solo hay último-login.</div><div class="step mono" style="color:var(--muted)">0 de ~12 eventos</div></div>
+        <div class="uc"><div class="top"><div class="nm">Retención por cohorte</div><span class="pill off">necesita tiempo</span></div><div class="why">Requiere pagos + 1 ciclo de renovación.</div><div class="step mono" style="color:var(--muted)">día 0 de 180</div></div>
+        <div class="uc"><div class="top"><div class="nm">Churn (logo / revenue)</div><span class="pill warn">cobro apagado</span></div><div class="why">No hay suscripciones que perder aún.</div><div class="step mono" style="color:var(--muted)">un cero real</div></div>
+      </div>
+    </section>
+
+    <!-- ══ PRODUCT USAGE ══ -->
+    <section class="rm" id="usage">
+      <div class="q">¿Cómo usan CloseFlow Ink los clientes?</div>
+      <div class="voice">No lo sabemos todavía — <b>y es honesto decirlo.</b> Sin instrumentación de eventos, solo podemos contar filas por cuenta (grueso), no medir frecuencia, profundidad ni funnels.</div>
+      <div class="src">La pieza que hay que construir de cero (Fase 1) · mide uso de CloseFlow Ink, nunca el negocio de tatuaje del cliente</div>
+      <div class="lockbig" style="margin-top:24px">
+        <div class="ic">◷</div>
+        <div class="t">Instrumentación de uso — pendiente</div>
+        <div class="d">Al instrumentar el primer evento (module.opened, appointment.created…), esta sala se enciende: adopción por módulo, feature depth, funnels y qué features correlacionan con retención.</div>
+        <div class="prog" style="max-width:280px;margin:16px auto 0"><i style="width:8%"></i></div>
+        <div class="mono" style="font-size:11px;color:var(--muted);margin-top:8px">0 de ~12 eventos de uso instrumentados</div>
+      </div>
+      <h2 class="s">Lo que SÍ se puede hoy — adopción gruesa (conteos, sin PII)</h2>
+      <div class="panel">
+        <table>
+          <tr><th>Módulo</th><th>Cuentas que lo tocaron</th><th>Señal (conteo agregado)</th><th>Estado</th></tr>
+          <tr><td class="b">Calendar</td><td class="mono">5 / 14</td><td class="mono">reservas creadas &gt; 0</td><td><span class="chip c-ok">derivable</span></td></tr>
+          <tr><td class="b">Clients</td><td class="mono">6 / 14</td><td class="mono">contactos &gt; 0</td><td><span class="chip c-ok">derivable</span></td></tr>
+          <tr><td class="b">Messages / Inbox</td><td class="mono">4 / 14</td><td class="mono">canal conectado</td><td><span class="chip c-ok">derivable</span></td></tr>
+          <tr><td class="b">Automations</td><td class="mono">1 / 14</td><td class="mono">automatización activa</td><td><span class="chip c-ok">derivable</span></td></tr>
+          <tr><td class="b">Frecuencia / recencia / depth</td><td class="mono" style="color:var(--muted)">—</td><td class="mono" style="color:var(--muted)">necesita eventos</td><td><span class="chip c-mut">bloqueado</span></td></tr>
+        </table>
+      </div>
+      <div class="foot">Artista y Estudio se miden por separado — sus productos y conductas esperadas difieren; no se promedian juntos</div>
+    </section>
+
+    <!-- ══ REVENUE & PROFIT ══ -->
+    <section class="rm" id="revenue">
+      <div class="q">¿Se está volviendo CloseFlow Ink una empresa financieramente sana?</div>
+      <div class="voice">Todavía no hay respuesta — <b class="am">el cobro está apagado.</b> $0 cobrado, ~$958/mo contratado (intención). Costos ~$33/mo, ingresados a mano.</div>
+      <div class="src">Ingresos = solo Stripe webhooks (Money Truth) · nada de depósitos ni sesiones de los artistas — eso es plata de ELLOS, no de CloseFlow Ink</div>
+      <div class="grid3" style="margin-top:24px">
+        <div class="card"><div class="k">Cobrado (real)</div><div class="big em">$0</div><div class="cc">ledger billing.payment_succeeded: 0 filas.</div></div>
+        <div class="card"><div class="k">Contratado (intención)</div><div class="big" style="color:var(--muted)">$958<small>/mo</small></div><div class="cc">suma de precios de plan — no cobrado.</div></div>
+        <div class="card"><div class="k">Costos (manual)</div><div class="big ro">−$33<small>/mo</small></div><div class="cc mono" style="font-size:10px">infra $25 · IA $8 · Twilio prueba</div></div>
+      </div>
+      <h2 class="s">Runway · Rentabilidad · Unit economics</h2>
+      <div class="grid3">
+        <div class="uc"><div class="top"><div class="nm">Runway</div><span class="pill off">falta 1 dato</span></div><div class="why">Cargá saldo + burn una vez.</div><div class="step">→ Cargar tu saldo</div></div>
+        <div class="uc"><div class="top"><div class="nm">Gross margin / rentabilidad</div><span class="pill warn">sin ingresos</span></div><div class="why">No hay margen sobre $0.</div><div class="step mono" style="color:var(--muted)">espera al cobro</div></div>
+        <div class="uc"><div class="top"><div class="nm">ARPA · CAC · LTV</div><span class="pill off">post-ingresos</span></div><div class="why">Sin ingresos ni gasto de marketing.</div><div class="step mono" style="color:var(--muted)">más adelante</div></div>
+      </div>
+    </section>
+
+    <!-- ══ PLATFORM HEALTH ══ -->
+    <section class="rm" id="platform">
+      <div class="q">¿Está CloseFlow Ink operando bien para sus clientes?</div>
+      <div class="voice">La plataforma está <b class="em">viva y aburrida</b> — como debe ser. 1 señal a mirar: fallos de token de Instagram afectan a <b class="am">1 cuenta activa</b>.</div>
+      <div class="src">Traduce lo técnico a impacto de negocio · prioriza por cuentas afectadas, no por conteo de errores</div>
+      <h2 class="s">Sistemas — por impacto de cliente</h2>
+      <div class="health">
+        <div class="hx"><div class="hn"><span class="sd ok"></span>App / DB / Auth</div><div class="hs">Respondiendo · 38ms · 0 fallos</div></div>
+        <div class="hx"><div class="hn"><span class="sd wr"></span>Stripe</div><div class="hs">Cobros apagados (no incidente)</div></div>
+        <div class="hx"><div class="hn"><span class="sd wr"></span>Meta / Instagram</div><div class="hs">Token falla — 1 cuenta activa afectada</div></div>
+        <div class="hx"><div class="hn"><span class="sd ok"></span>Google Calendar</div><div class="hs">Sincronizando · ok</div></div>
+        <div class="hx"><div class="hn"><span class="sd wr"></span>Anthropic (Claude)</div><div class="hs">IA sin créditos</div></div>
+        <div class="hx"><div class="hn"><span class="sd wr"></span>Twilio</div><div class="hs">SMS en modo prueba</div></div>
+        <div class="hx"><div class="hn"><span class="sd wr"></span>Sentry</div><div class="hs">22 errores · 6 issues · <a style="color:var(--indigo2)">triar</a></div></div>
+        <div class="hx"><div class="hn"><span class="sd of"></span>Analítica de uso</div><div class="hs">Sin instrumentar</div></div>
+      </div>
+      <div class="card" style="margin-top:16px"><div class="k ro">Incidente activo</div><div class="cc" style="margin-top:8px"><b class="b">Fallos de token de Instagram</b> — afectan a 1 cuenta activa (Grand Line), impiden mensajes entrantes. → Sentry para forense · reconectar integración cierra el incidente.</div></div>
+      <div class="foot">HQ resume y enlaza a Sentry — no lo reemplaza</div>
+    </section>
+
+    <!-- ══ SYSTEM & GOVERNANCE ══ -->
+    <section class="rm" id="gov">
+      <div class="q">¿Qué puede hacer HQ, quién puede hacerlo, y qué pasó?</div>
+      <div class="voice">HQ puede hacer <b>21 acciones</b>. Un solo asiento (vos) puede hacerlas todas. <b>Cada acción se audita — una mutación sin registro es imposible por construcción.</b></div>
+      <div class="src">Todo pasa por el Action Layer · la IA usa las mismas acciones que los humanos, nunca toca la base directo</div>
+      <h2 class="s">Poderes por capacidad</h2>
+      <div class="panel">
+        <table>
+          <tr><th>Acción</th><th>Riesgo</th><th>IA</th><th>Requiere</th><th>Evento</th></tr>
+          <tr><td class="b">Suspender cuenta</td><td><span class="chip c-ro">sensible</span></td><td><span class="chip c-mut">humano</span></td><td>Review + razón</td><td class="mono">workspace.suspended</td></tr>
+          <tr><td class="b">Cancelar suscripción</td><td><span class="chip c-ro">sensible</span></td><td><span class="chip c-mut">humano</span></td><td>Review + razón</td><td class="mono">workspace.cancelled</td></tr>
+          <tr><td class="b">Impersonar dueño</td><td><span class="chip c-ro">sensible</span></td><td><span class="chip c-ro">nunca</span></td><td>Review + TTL + audit</td><td class="mono">(power ledger)</td></tr>
+          <tr><td class="b">Enviar mensaje al cliente</td><td><span class="chip c-wr">escritura</span></td><td><span class="chip c-ok">permitido</span></td><td>Review</td><td class="mono">message.sent</td></tr>
+          <tr><td class="b">Nota / tarea interna</td><td><span class="chip c-ok">lectura+</span></td><td><span class="chip c-ok">permitido</span></td><td>—</td><td class="mono">support.*</td></tr>
+          <tr><td class="b" style="color:var(--muted)">+ 16 acciones más…</td><td colspan="4" style="color:var(--faint)">registro completo · se renderiza del código que lo hace cumplir</td></tr>
+        </table>
+      </div>
+      <h2 class="s">La carta de la IA</h2>
+      <div class="grid3">
+        <div class="card"><div class="k em">PUEDE (15)</div><div class="cc">acciones de escritura, siempre por Review.</div></div>
+        <div class="card"><div class="k ro">NUNCA (6)</div><div class="cc">borrar, impersonar, sensibles — rechazado en el motor, no por promesa.</div></div>
+        <div class="card"><div class="k">REGISTRO</div><div class="cc mono">0 de 60 ejecuciones sensibles por IA — verificable contra el audit.</div></div>
+      </div>
+    </section>
+
+  </main>
+</div>
+<script>
+  const navs = document.querySelectorAll('.nav');
+  const rooms = document.querySelectorAll('.rm');
+  navs.forEach(n => n.addEventListener('click', () => {
+    navs.forEach(x => x.classList.remove('on'));
+    rooms.forEach(x => x.classList.remove('on'));
+    n.classList.add('on');
+    document.getElementById(n.dataset.r).classList.add('on');
+    window.scrollTo(0, 0);
+  }));
+</script>
+</body>
+</html>
